@@ -153,3 +153,8 @@ Cruzar município com modelo, ano ou origem só é possível na tabela bruta, en
 | `web/` | Site (Vite, React, TypeScript) |
 | `docs/` | Imagens deste README |
 | `xlsx_tipo_para_csv.py`, `inspect_xlsx.py`, `top_familias.txt` | Apoio para validar a classificação de tipos com a planilha oficial |
+
+## Licença
+
+Código sob [licença MIT](LICENSE). Os dados em `data/` são da SENATRAN, publicados como dados abertos no
+portal do Ministério dos Transportes, e seguem os termos de lá.
