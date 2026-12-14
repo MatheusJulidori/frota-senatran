@@ -24,6 +24,7 @@ TXT SENATRAN ─► import_frota.sql ─► Postgres (frota-postgres :5440)
 Precisa de Docker, Node 22+ e pnpm. A carga usa uns 15 GB de disco no volume do Postgres e leva alguns minutos.
 
 **1. Remontar o TXT.** O arquivo da SENATRAN tem 1,2 GB; no repositório ele está comprimido com zstd e dividido em partes de 45 MB.
+Fonte original, para baixar este ou meses mais novos: [RENAVAM no portal de dados abertos do Ministério dos Transportes](https://dados.transportes.gov.br/dataset/registro-nacional-de-veiculos-automotores-renavam/resource/453f37c0-f01a-4193-b7ac-7b0c38901be7).
 
 ```bash
 cat data/I_Frota_*.TXT.zst.part* | zstd -d --long=27 -o data/I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026.TXT
