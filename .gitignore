@@ -1,0 +1,14 @@
+# Segredos
+.env
+!deploy/.env.example
+
+# Build e dependências
+node_modules/
+dist/
+
+# TXT remontado a partir de data/*.zst.part* (1,2 GB, não vai para o git)
+data/*.TXT
+
+# Local: backups e ferramentas do editor
+.backup/
+.claude/

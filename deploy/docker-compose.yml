@@ -1,0 +1,31 @@
+# PostgREST na frente do frota-postgres (que já roda fora deste compose, na rede frota-net).
+# Local: porta 3000 aberta só no 127.0.0.1. Para publicar, coloque um Caddy/Nginx na frente (cache, HTTPS, rate limit).
+#
+#   docker network create frota-net && docker network connect frota-net frota-postgres   # uma vez
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d
+
+services:
+  postgrest:
+    image: postgrest/postgrest:v13.0.4
+    container_name: frota-postgrest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${AUTHENTICATOR_PASSWORD}@frota-postgres:5432/frota
+      PGRST_DB_SCHEMAS: api
+      PGRST_DB_ANON_ROLE: web_anon
+      PGRST_DB_MAX_ROWS: "1000"          # teto de linhas por resposta, mesmo se alguém pedir mais
+      PGRST_DB_POOL: "10"
+      PGRST_OPENAPI_MODE: follow-privileges
+      PGRST_SERVER_PORT: "3000"
+      PGRST_LOG_LEVEL: warn
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - frota-net
+
+networks:
+  frota-net:
+    external: true
